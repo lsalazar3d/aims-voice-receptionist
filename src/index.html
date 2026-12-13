@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bilingual AI Receptionist for Plumbers & HVAC · AI Machine Solutions</title>
+<meta name="description" content="Ava answers every plumbing and HVAC call 24/7 in English and Spanish, triages emergencies, and texts you the lead. Live demo by AI Machine Solutions LLC, St. Cloud, FL.">
+<style>
+:root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f8fafc;--brand:#0b5fff;--hot:#dc2626;--ok:#059669}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.bar{background:var(--ink);color:#fff;font-size:14px;padding:8px 16px;display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.bar a{color:#fff;font-weight:600}
+header{max-width:1100px;margin:0 auto;padding:32px 16px 8px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.15;margin:0 0 8px}
+.lede{color:var(--mut);max-width:720px;margin:0}
+main{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;cursor:pointer}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+button.hot{background:var(--hot);border-color:var(--hot);color:#fff}
+button[aria-pressed=true]{outline:2px solid var(--brand)}
+#log{height:360px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0;background:#fbfdff}
+.m{margin:6px 0;max-width:85%;padding:8px 12px;border-radius:12px}
+.ava{background:#eef4ff}.you{background:#ecfdf5;margin-left:auto;text-align:right}
+.sys{color:var(--mut);font-size:13px;text-align:center;max-width:100%}
+form{display:flex;gap:8px}input{flex:1;font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px}
+.chips button{font-size:13px;padding:6px 10px}
+.phone{border:10px solid var(--ink);border-radius:28px;padding:14px;background:#f1f5f9;min-height:300px}
+.bubble{background:#e2e8f0;border-radius:14px;padding:10px 12px;font-size:14px;margin:8px 0}
+.lead{font-size:14px}.lead dt{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em}.lead dd{margin:0 0 8px;font-weight:600}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.tag.e{background:#fee2e2;color:var(--hot)}.tag.r{background:#d1fae5;color:var(--ok)}
+.how{max-width:1100px;margin:0 auto;padding:8px 16px 40px;color:var(--mut);font-size:14px}
+.how b{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:16px;text-align:center;font-size:14px;color:var(--mut)}
+</style></head><body>
+<div class="bar"><span><b>AI Machine Solutions LLC</b> · St. Cloud, FL 34772</span><span>Want this for your business? Text <a href="sms:+14079678133">(407) 967-8133</a></span><a href="https://aimachinesolutions.com" target="_blank" rel="noopener">aimachinesolutions.com</a></div>
+<header>
+<h1>Never miss a plumbing or AC call again, in English <em>or</em> Spanish.</h1>
+<p class="lede">Ava answers for <b>{{BIZ}}</b> 24/7, spots emergencies (burst pipes, gas smell, no AC), takes the caller's name, problem and ZIP, and texts the lead to you in seconds. Try the same conversation that runs on a real Twilio phone line.</p>
+</header>
+<main>
+<section class="card" aria-label="Call simulator">
+  <div class="row">
+    <button class="primary" id="start">📞 Start demo call</button>
+    <button id="en" aria-pressed="true">English</button><button id="es" aria-pressed="false">Español</button>
+    <label class="row" style="font-size:14px;color:var(--mut)"><input type="checkbox" id="voice" checked style="flex:0"> Speak replies</label>
+  </div>
+  <div id="log" role="log" aria-live="polite"><div class="m sys">Press “Start demo call”, then type or use the 🎤 mic.</div></div>
+  <form id="f"><button type="button" id="mic" title="Talk (Chrome/Edge)">🎤</button><input id="t" placeholder="Say what's wrong, e.g. “My water heater burst”" autocomplete="off"><button class="primary">Send</button></form>
+  <div class="row chips" style="margin-top:10px" id="chips"></div>
+</section>
+<aside>
+  <div class="phone" aria-label="Text message the contractor receives">
+    <div style="font-size:12px;color:var(--mut);text-align:center">Messages · New lead</div>
+    <div id="sms" class="bubble" style="display:none"></div>
+    <dl class="lead" id="lead"><dd style="color:var(--mut);font-weight:400">The lead card appears here when the call ends.</dd></dl>
+  </div>
+</aside>
+</main>
+<div class="how"><b>How it works on a real phone:</b> a Twilio number points to this service. Calls use Twilio <b>ConversationRelay</b> (real-time speech-to-text, text-to-speech and interruptions) or a classic TwiML Gather flow. A Cloudflare Workers AI model triages each call, and Twilio SMS texts the caller a confirmation and texts the lead to the owner. Built for the Twilio Voice AI Hackathon by AI Machine Solutions LLC.</div>
+<footer>© AI Machine Solutions LLC · St. Cloud, FL 34772 · <a href="sms:+14079678133">Text (407) 967-8133</a> · <a href="https://aimachinesolutions.com">aimachinesolutions.com</a></footer>
+<script>
+(function(){
+var lang="en",state=null,busy=false,done=false;
+var log=document.getElementById("log"),t=document.getElementById("t");
+var CH={en:["My water heater burst and there's water everywhere","How much for a drain cleaning?","AC is not cooling, it's 92 inside","My name is Maria Lopez","34772","I want to talk to a real person"],
+        es:["Se me reventó una tubería y hay agua por todas partes","El aire acondicionado no enfría","¿Cuánto cuesta destapar un inodoro?","Me llamo José Ramírez","tres cuatro siete siete dos","Quiero hablar con una persona real"]};
+function chips(){var c=document.getElementById("chips");c.innerHTML="";CH[lang].forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x;b.onclick=function(){send(x)};c.appendChild(b)})}
+function add(cls,txt){var d=document.createElement("div");d.className="m "+cls;d.textContent=txt;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function speak(txt,l){if(!document.getElementById("voice").checked||!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang=l==="es"?"es-US":"en-US";var v=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf(l==="es"?"es":"en")===0})[0];if(v)u.voice=v;u.rate=1.05;speechSynthesis.speak(u)}
+function setLang(l){lang=l;document.getElementById("en").setAttribute("aria-pressed",l==="en");document.getElementById("es").setAttribute("aria-pressed",l==="es");chips()}
+function start(){done=false;log.innerHTML="";document.getElementById("sms").style.display="none";document.getElementById("lead").innerHTML='<dd style="color:var(--mut);font-weight:400">Call in progress…</dd>';
+ add("sys","☎️ Incoming call · "+new Date().toLocaleTimeString());
+ fetch("/api/start?lang="+lang).then(function(r){return r.json()}).then(function(j){state=j.state;add("ava",j.say);speak(j.say,j.lang)})}
+function send(x){x=(x||"").trim();if(!x||busy)return;if(!state||done){start();setTimeout(function(){send(x)},600);return}
+ add("you",x);t.value="";busy=true;
+ fetch("/api/turn",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({state:state,text:x})}).then(function(r){return r.json()}).then(function(j){
+  busy=false;state=j.state;if(j.lang!==lang)setLang(j.lang);add("ava",j.say);speak(j.say,j.lang);
+  if(j.done){done=true;add("sys","📵 Call ended");if(j.lead)showLead(j.lead,j.sms)}
+ }).catch(function(){busy=false;add("sys","Network error, try again.")})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function showLead(l,sms){var s=document.getElementById("sms");s.style.display="block";s.textContent=sms;
+ document.getElementById("lead").innerHTML='<dt>Priority</dt><dd><span class="tag '+(l.urgency==="EMERGENCY"?"e":"r")+'">'+esc(l.urgency)+'</span></dd><dt>Caller</dt><dd>'+esc(l.name)+'</dd><dt>Service</dt><dd>'+esc(l.trade)+' · ZIP '+esc(l.zip)+'</dd><dt>Problem</dt><dd>'+esc(l.issue)+'</dd><dt>Language</dt><dd>'+esc(l.language)+(l.aiTriage?' · AI-triaged':'')+'</dd>'}
+document.getElementById("start").onclick=start;
+document.getElementById("en").onclick=function(){setLang("en");start()};document.getElementById("es").onclick=function(){setLang("es");start()};
+document.getElementById("f").onsubmit=function(e){e.preventDefault();send(t.value)};
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.getElementById("mic");
+if(!SR){mic.disabled=true;mic.title="Voice input needs Chrome or Edge"}else{mic.onclick=function(){var r=new SR();r.lang=lang==="es"?"es-US":"en-US";r.interimResults=false;mic.classList.add("hot");r.onresult=function(e){send(e.results[0][0].transcript)};r.onend=function(){mic.classList.remove("hot")};r.start()}}
+chips();
+})();
+<\/script></body></html>
