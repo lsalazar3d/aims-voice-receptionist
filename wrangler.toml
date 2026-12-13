@@ -1,0 +1,15 @@
+name = "aims-voice-receptionist"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+[vars]
+BUSINESS_NAME = "AIMS Demo Plumbing & Air"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html"]
+fallthrough = true
