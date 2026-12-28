@@ -2,10 +2,10 @@
 
 **Ava** answers a plumbing/HVAC contractor's phone 24/7 in **English and Spanish**. She triages emergencies (burst pipe, sewage backup, gas smell, no AC/heat) versus routine quotes, captures the caller's **name, problem, ZIP and urgency**, texts the caller a confirmation, and texts the owner a structured lead.
 
-- **📞 Call the live demo phone line:** **+1 (689) 210-5461** (Saint Cloud, FL). Bilingual English/Spanish, powered by Twilio ConversationRelay. Try saying "español" to switch languages.
+- **📞 Call the live demo phone line:** **+1 (689) 210-5461**. Bilingual English/Spanish, powered by Twilio ConversationRelay. Try saying "español" to switch languages.
 - **Live demo (browser simulator, same conversation engine):** https://aims-voice-receptionist.lsalazar3d.workers.dev
 - **Health:** https://aims-voice-receptionist.lsalazar3d.workers.dev/health
-- Built by **AI Machine Solutions LLC**, St. Cloud, FL 34772. Want it for your business? Text (407) 967-8133 · https://aimachinesolutions.com
+- Built by **AI Machine Solutions LLC**. Want it for your business? Text (407) 967-8133 · https://aimachinesolutions.com
 
 ## Architecture
 

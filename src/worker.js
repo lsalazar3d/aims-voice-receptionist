@@ -2,7 +2,7 @@
  * AIMS Bilingual AI Receptionist — Plumbing & HVAC
  * Cloudflare Worker: Twilio Voice webhooks (TwiML <Gather>), Twilio ConversationRelay
  * WebSocket agent, SMS follow-up, and a browser simulator.
- * (c) AI Machine Solutions LLC · St. Cloud, FL 34772 · (407) 967-8133 · MIT License
+ * (c) AI Machine Solutions LLC · (407) 967-8133 · MIT License
  */
 import SIM_HTML from "./index.html";
 
