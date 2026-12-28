@@ -1,7 +1,7 @@
 # Devpost Submission — AIMS Bilingual AI Receptionist
 
 Twilio Voice AI Hackathon · Track 1: The Voice AI Agent · Deadline Jan 25, 2027, 5:00 PM PT (8:00 PM ET)
-Built by AI Machine Solutions LLC, St. Cloud, FL.
+Built by AI Machine Solutions LLC.
 
 ---
 
@@ -12,7 +12,7 @@ Built by AI Machine Solutions LLC, St. Cloud, FL.
 Ava answers every plumbing and HVAC call 24/7 in English or Spanish, spots emergencies, captures the lead, and texts it to the owner in seconds.
 
 ## Try it out / Links
-- **📞 Call the live demo phone line:** **+1 (689) 210-5461** (Saint Cloud, FL). Bilingual English/Spanish via Twilio ConversationRelay. Say "español" or press 2 to switch to Spanish.
+- **📞 Call the live demo phone line:** **+1 (689) 210-5461**. Bilingual English/Spanish via Twilio ConversationRelay. Say "español" or press 2 to switch to Spanish.
 - **Live demo (browser simulator, same conversation engine as the phone line):** https://aims-voice-receptionist.lsalazar3d.workers.dev
 - **Health check:** https://aims-voice-receptionist.lsalazar3d.workers.dev/health
 - **Source code (MIT):** https://github.com/lsalazar3d/aims-voice-receptionist
@@ -24,7 +24,7 @@ Ava answers every plumbing and HVAC call 24/7 in English or Spanish, spots emerg
 ## Full write-up (English)
 
 ### Inspiration
-Small plumbing and HVAC companies live and die by the phone. When a technician is under a sink or on a roof, calls go to voicemail, and a homeowner with a burst pipe or a dead AC in a Florida summer simply calls the next company on Google. In Central Florida, a large share of those callers are more comfortable in Spanish, and a missed Spanish-language call is a missed job. We built AI Machine Solutions to help local businesses like these, so we asked: what if every call were answered instantly, in the caller's own language, and turned into a clean lead on the owner's phone before the caller even hung up?
+Small plumbing and HVAC companies live and die by the phone. When a technician is under a sink or on a roof, calls go to voicemail, and a homeowner with a burst pipe or a dead AC in a Florida summer simply calls the next company on Google. A large share of those callers are more comfortable in Spanish, and a missed Spanish-language call is a missed job. We built AI Machine Solutions to help local businesses like these, so we asked: what if every call were answered instantly, in the caller's own language, and turned into a clean lead on the owner's phone before the caller even hung up?
 
 ### What it does
 **Ava** is a 24/7 voice receptionist for plumbing and HVAC contractors.
@@ -46,7 +46,7 @@ Small plumbing and HVAC companies live and die by the phone. When a technician i
 - **Hosting:** Cloudflare Workers free tier, deployed with Wrangler. Total infrastructure cost: $0.
 
 ### Challenges we ran into
-- **Two languages, one flow.** Detecting Spanish from short, noisy phone transcripts (and ZIP codes spoken as words like "tres cuatro siete siete dos") took careful regex and number-word handling, plus clean mid-call language switching.
+- **Two languages, one flow.** Detecting Spanish from short, noisy phone transcripts (and ZIP codes spoken as words like "uno cero cero cero uno") took careful regex and number-word handling, plus clean mid-call language switching.
 - **Latency on a phone call.** A voice agent that pauses too long feels broken, so we kept the LLM calls small, capped them with a timeout, and always have a deterministic fallback.
 - **Account limits.** ConversationRelay isn't available on Twilio trial accounts, so we built the TwiML Gather fallback so the product works end to end either way, and ConversationRelay can be switched on by pointing the webhook at `/twiml/relay`.
 - **Emergencies vs. quotes.** Triage has to be reliable in both languages, so we combine the LLM's judgment with explicit emergency keywords.
@@ -83,8 +83,8 @@ Rule reminder: show the project functioning in the **first 10–15 seconds** wit
 |---|---|---|
 | **0:00–0:03** | Phone dialing the live demo line **+1 (689) 210-5461** (number shown on screen); screen shows "Incoming call". | "This is Ava, a bilingual AI receptionist for plumbers and HVAC companies." |
 | **0:03–0:15** | **Live English call.** Ava: "Thanks for calling AIMS Demo Plumbing & Air. I'm Ava... Para español, diga español." Caller: "My water heater burst and there's water everywhere." Ava: "That sounds urgent. I'm flagging this as an emergency... What's your name?" | Let the live call audio play. VO over it: "A live call, answered in seconds, and it's already flagged as an emergency." |
-| **0:15–0:35** | Caller gives name "Maria Lopez" and ZIP "34772". Ava confirms and says a technician will call within 15 minutes. Cut to the owner's phone receiving the "NEW LEAD" SMS: EMERGENCY · Plumbing · Maria Lopez · ZIP 34772, and the caller's confirmation SMS. | "Ava takes the name and ZIP, confirms a callback, and texts the lead to the owner, and a confirmation to the caller." |
-| **0:35–1:05** | **Live Spanish call.** Caller: "Hola, se me reventó una tubería y hay agua por todas partes." Ava continues in Spanish, takes "José Ramírez" and "tres cuatro siete siete dos", closes in Spanish. Show the Spanish SMS. | "Callers can speak Spanish from the first word, or switch languages mid-call. ZIP codes work even when spoken as words." |
+| **0:15–0:35** | Caller gives name "Maria Lopez" and ZIP "10001". Ava confirms and says a technician will call within 15 minutes. Cut to the owner's phone receiving the "NEW LEAD" SMS: EMERGENCY · Plumbing · Maria Lopez · ZIP 10001, and the caller's confirmation SMS. | "Ava takes the name and ZIP, confirms a callback, and texts the lead to the owner, and a confirmation to the caller." |
+| **0:35–1:05** | **Live Spanish call.** Caller: "Hola, se me reventó una tubería y hay agua por todas partes." Ava continues in Spanish, takes "José Ramírez" and "uno cero cero cero uno", closes in Spanish. Show the Spanish SMS. | "Callers can speak Spanish from the first word, or switch languages mid-call. ZIP codes work even when spoken as words." |
 | **1:05–1:25** | Caller asks "How much for a drain cleaning?" then "I want to talk to a real person." Show Ava's estimate answer and the transfer/message handoff. | "Ava answers common questions without inventing prices, and hands off to a human when asked." |
 | **1:25–1:55** | Browser demo at aims-voice-receptionist.lsalazar3d.workers.dev: start demo call, use a quick-reply chip, show the lead card with the AI-triaged tag. | "The web demo runs the exact same conversation engine as the phone line, so anyone can try it." |
 | **1:55–2:20** | Architecture diagram from the README. Highlight: Twilio ConversationRelay WebSocket, TwiML Gather fallback, Twilio SMS, Cloudflare Workers AI Llama 3.3 70B, keyword fallback. | "Under the hood: Twilio ConversationRelay for real-time speech, with a TwiML Gather fallback. Llama 3.3 70B on Cloudflare Workers AI triages each call, with keyword rules if the model is slow. Twilio SMS delivers the lead." |

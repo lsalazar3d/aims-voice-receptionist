@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bilingual AI Receptionist for Plumbers & HVAC · AI Machine Solutions</title>
-<meta name="description" content="Ava answers every plumbing and HVAC call 24/7 in English and Spanish, triages emergencies, and texts you the lead. Live demo by AI Machine Solutions LLC, St. Cloud, FL.">
+<meta name="description" content="Ava answers every plumbing and HVAC call 24/7 in English and Spanish, triages emergencies, and texts you the lead. Live demo by AI Machine Solutions LLC.">
 <style>
 :root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f8fafc;--brand:#0b5fff;--hot:#dc2626;--ok:#059669}
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
@@ -33,7 +33,7 @@ form{display:flex;gap:8px}input{flex:1;font:inherit;padding:10px;border:1px soli
 .how b{color:var(--ink)}
 footer{border-top:1px solid var(--line);padding:16px;text-align:center;font-size:14px;color:var(--mut)}
 </style></head><body>
-<div class="bar"><span><b>AI Machine Solutions LLC</b> · St. Cloud, FL 34772</span><span>Want this for your business? Text <a href="sms:+14079678133">(407) 967-8133</a></span><a href="https://aimachinesolutions.com" target="_blank" rel="noopener">aimachinesolutions.com</a></div>
+<div class="bar"><span><b>AI Machine Solutions LLC</b></span><span>Want this for your business? Text <a href="sms:+14079678133">(407) 967-8133</a></span><a href="https://aimachinesolutions.com" target="_blank" rel="noopener">aimachinesolutions.com</a></div>
 <header>
 <h1>Never miss a plumbing or AC call again, in English <em>or</em> Spanish.</h1>
 <p class="lede">Ava answers for <b>{{BIZ}}</b> 24/7, spots emergencies (burst pipes, gas smell, no AC), takes the caller's name, problem and ZIP, and texts the lead to you in seconds. Try the same conversation that runs on a real Twilio phone line.</p>
@@ -58,13 +58,13 @@ footer{border-top:1px solid var(--line);padding:16px;text-align:center;font-size
 </aside>
 </main>
 <div class="how"><b>How it works on a real phone:</b> a Twilio number points to this service. Calls use Twilio <b>ConversationRelay</b> (real-time speech-to-text, text-to-speech and interruptions) or a classic TwiML Gather flow. A Cloudflare Workers AI model triages each call, and Twilio SMS texts the caller a confirmation and texts the lead to the owner. Built for the Twilio Voice AI Hackathon by AI Machine Solutions LLC.</div>
-<footer>© AI Machine Solutions LLC · St. Cloud, FL 34772 · <a href="sms:+14079678133">Text (407) 967-8133</a> · <a href="https://aimachinesolutions.com">aimachinesolutions.com</a></footer>
+<footer>© AI Machine Solutions LLC · <a href="sms:+14079678133">Text (407) 967-8133</a> · <a href="https://aimachinesolutions.com">aimachinesolutions.com</a></footer>
 <script>
 (function(){
 var lang="en",state=null,busy=false,done=false;
 var log=document.getElementById("log"),t=document.getElementById("t");
-var CH={en:["My water heater burst and there's water everywhere","How much for a drain cleaning?","AC is not cooling, it's 92 inside","My name is Maria Lopez","34772","I want to talk to a real person"],
-        es:["Se me reventó una tubería y hay agua por todas partes","El aire acondicionado no enfría","¿Cuánto cuesta destapar un inodoro?","Me llamo José Ramírez","tres cuatro siete siete dos","Quiero hablar con una persona real"]};
+var CH={en:["My water heater burst and there's water everywhere","How much for a drain cleaning?","AC is not cooling, it's 92 inside","My name is Maria Lopez","10001","I want to talk to a real person"],
+        es:["Se me reventó una tubería y hay agua por todas partes","El aire acondicionado no enfría","¿Cuánto cuesta destapar un inodoro?","Me llamo José Ramírez","uno cero cero cero uno","Quiero hablar con una persona real"]};
 function chips(){var c=document.getElementById("chips");c.innerHTML="";CH[lang].forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x;b.onclick=function(){send(x)};c.appendChild(b)})}
 function add(cls,txt){var d=document.createElement("div");d.className="m "+cls;d.textContent=txt;log.appendChild(d);log.scrollTop=log.scrollHeight}
 function speak(txt,l){if(!document.getElementById("voice").checked||!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(txt);u.lang=l==="es"?"es-US":"en-US";var v=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf(l==="es"?"es":"en")===0})[0];if(v)u.voice=v;u.rate=1.05;speechSynthesis.speak(u)}
