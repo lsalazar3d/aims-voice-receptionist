@@ -88,4 +88,4 @@ var SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=document.get
 if(!SR){mic.disabled=true;mic.title="Voice input needs Chrome or Edge"}else{mic.onclick=function(){var r=new SR();r.lang=lang==="es"?"es-US":"en-US";r.interimResults=false;mic.classList.add("hot");r.onresult=function(e){send(e.results[0][0].transcript)};r.onend=function(){mic.classList.remove("hot")};r.start()}}
 chips();
 })();
-<\/script></body></html>
+</script></body></html>
